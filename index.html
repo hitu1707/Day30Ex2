@@ -1,0 +1,50 @@
+<html> 
+  <body> 
+    <h1>Finding the largest and second largest</h1>
+    <input type="number" id="arrayLength" placeholder="Enter array length"> 
+    <input type="button" onclick="getArrayInput()" value="Enter Array"> 
+    <div id="arrayInput"></div> 
+    <input type="button" onclick="findSecondLargestSmallest()" value="Find Largest and Second Largest"> 
+    <p id="result"></p> 
+    <script> 
+      let arrayLength; 
+      let arrayInput; 
+ 
+      function getArrayInput() { 
+        arrayLength = parseInt(document.getElementById('arrayLength').value);
+        arrayInput = [];
+        let html = ''; 
+        for (let i = 0; i < arrayLength; i++) { 
+          html += `Enter element ${i + 1}: <input type="number" id="element${i}"><br>`;
+        } 
+        document.getElementById('arrayInput').innerHTML = html;  
+      } 
+
+ 
+      function findSecondLargestSmallest() { 
+        for (let i = 0; i < arrayLength; i++) { 
+          arrayInput[i] = parseInt(document.getElementById(`element${i}`).value);
+        } 
+      let largest, secondLargest;
+      if(arrayInput[0] > arrayInput[1]){
+        largest = arrayInput[0];
+        secondLargest = arrayInput[1];
+        } else {
+        largest = arrayInput[1];
+        secondLargest = arrayInput[0];
+        }
+        
+        for (let i = 2; i < arrayInput.length; i++) {
+          if (arrayInput[i] > largest) {
+            secondLargest = largest;
+            largest = arrayInput[i];
+          } else if (arrayInput[i] > secondLargest && arrayInput[i] != largest) {
+            secondLargest = arrayInput[i];
+          }
+        }
+
+        document.getElementById('result').innerHTML = `Largest: ${largest}, Second largest: ${secondLargest}`;
+      }
+    </script>   
+  </body> 
+</html>
